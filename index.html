@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<!--
+  FISHTUBE — Media Analysis Tool for the IMAS Student Network
+  ===========================================================
+  Architecture notes
+  ------------------
+  * Single Page Application in plain HTML/CSS/JS. No framework, no build step.
+  * Everything below can be served from any static host (GitHub Pages, Google
+    Sites embed, a school intranet folder). Every runtime request stays on the
+    same origin: styles.css, theme.js, app.js, data.json, local media, and the
+    vendored copies of Plyr (MIT) and Fuse.js (Apache-2.0) in /vendor. There is
+    no CDN, no third-party request, and therefore nothing for a filter to block.
+    The CSP meta tag below enforces that posture in the browser as well.
+  * No analytics, no advertising, no font CDNs, no cookies, no account system,
+    and no credentials of any kind. Viewing is anonymous by design.
+  * All dynamic text is inserted with textContent / escaped template values;
+    asset URLs are restricted to same-origin, relative paths (safeAsset()).
+  * Media policy: original student work or CC0 only. Never link a remote
+    player, thumbnail or tracker: the school filter blocks those hosts and the
+    content licence would not cover them.
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="FISHTUBE is a quiet, advert-free media analysis tool for original student learning modules, short explainers and practice recordings at the IMAS Student Network.">
+  <!--
+    Strict Content-Security-Policy, shipped as a meta tag so it survives static
+    hosting (GitHub Pages cannot set response headers). It allows only
+    same-origin code and media, and no frames or plugins. `frame-ancestors`
+    cannot be expressed in a meta tag; hosts that can set headers should add it
+    — see docs/deployment-checklist.md Appendix A.
+    Inline styles are permitted because Plyr sets control geometry at runtime.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080c11">
+  <meta name="referrer" content="no-referrer">
+  <title>FISHTUBE — Media Analysis Tool</title>
+
+  <!-- Favicon is a local SVG; no external image hosts. -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!--
+    Theme bootstrapping runs before first paint. It is an external, same-origin
+    file so the CSP above can forbid inline scripts entirely. It stores only
+    the theme preference; see theme.js.
+  -->
+  <script src="theme.js"></script>
+
+  <link rel="stylesheet" href="vendor/plyr/plyr.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!--
+    Icon sprite. Inline SVG keeps the page free of icon-font CDNs and keeps
+    every glyph themable through currentColor. Symbols are referenced with
+    <use href="#i-name"></use>.
+  -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5M8 7.5h8M8 11h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.7 7.5 9 4.4-1.3 7.5-4.6 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.5 3H20a1 1 0 0 1 1 1v7.5L11 21.5 2.5 13z"/><circle cx="16.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7.5A1.5 1.5 0 0 1 5 6h5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="FISHTUBE — go to the catalogue">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="presentation">
+            <rect x="1" y="1" width="38" height="38" rx="12" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+            <path d="M9 21c4.5-7 12.5-7 17 0-4.5 7-12.5 7-17 0Z" fill="currentColor"/>
+            <path d="M26 21l6-4.5v9z" fill="currentColor" opacity=".75"/>
+            <circle cx="15.5" cy="19.5" r="1.4" fill="var(--brand-eye)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>FISHTUBE</strong>
+          <small>IMAS Student Network</small>
+        </span>
+      </a>
+
+      <form class="search" id="search-form" role="search" novalidate>
+        <label class="visually-hidden" for="search-input">Search the media catalogue</label>
+        <button class="search-submit" type="submit" aria-label="Run search">
+          <svg class="search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        </button>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="Search modules, subjects, creators…"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+          <svg aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn" id="guide-btn" type="button" aria-label="How to use this tool" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#i-info"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabbar" aria-label="Media types">
+      <div class="tabs" role="tablist" aria-label="Filter the catalogue by media type">
+        <button class="tab" type="button" role="tab" id="tab-video" aria-controls="view-home" aria-selected="true" data-type="video" tabindex="0">
+          <svg aria-hidden="true"><use href="#i-grid"></use></svg>Videos
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-short" aria-controls="view-home" aria-selected="false" data-type="short" tabindex="-1">
+          <svg aria-hidden="true"><use href="#i-play"></use></svg>Shorts
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-music" aria-controls="view-home" aria-selected="false" data-type="music" tabindex="-1">
+          <svg aria-hidden="true"><use href="#i-clock"></use></svg>Music
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-channel" aria-controls="view-home" aria-selected="false" data-type="channel" tabindex="-1">
+          <svg aria-hidden="true"><use href="#i-book"></use></svg>Channels
+        </button>
+      </div>
+      <p class="tabbar-note" id="network-note">
+        <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+        <span>Original work only · no accounts · no tracking</span>
+      </p>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================================================
+         HOME — discovery surface. Rendered from data.json by app.js.
+         ============================================================ -->
+    <section class="view" id="view-home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Media Analysis Tool · Digital Portfolio</p>
+          <h1 id="home-title">Study the media,<br><em>not</em> the algorithm.</h1>
+          <p class="lede">
+            A calm, advert-free catalogue of original student work from the IMAS Student Network:
+            learning modules, short explainers and practice recordings. Nothing is recommended to you —
+            browse by subject, then analyse what you find.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn--primary" id="browse-btn" type="button">
+              Browse the catalogue
+              <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="btn btn--ghost" id="policy-btn" type="button" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+              Content policy
+            </button>
+          </div>
+          <dl class="stats" id="hero-stats">
+            <div><dt>Modules</dt><dd>—</dd></div>
+            <div><dt>Subjects</dt><dd>—</dd></div>
+            <div><dt>Study groups</dt><dd>—</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb--a"></div>
+          <div class="orb orb--b"></div>
+          <div class="signal-card">
+            <div class="signal-top">
+              <span class="signal-pill">Learning Module</span>
+              <span class="signal-dots"><i></i><i></i><i></i></span>
+            </div>
+            <div class="signal-play"><svg><use href="#i-play"></use></svg></div>
+            <div class="signal-lines">
+              <span></span><span></span><span></span>
+            </div>
+            <p class="signal-caption">Watch · note · question · cite</p>
+          </div>
+          <div class="wave"></div>
+        </div>
+      </div>
+
+      <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
+        <div class="catalogue-head">
+          <div class="catalogue-title-wrap">
+            <h2 id="catalogue-title">Catalogue</h2>
+            <p class="result-summary" id="result-summary" aria-live="polite">Loading the catalogue…</p>
+          </div>
+          <div class="catalogue-tools">
+            <div class="chips" id="subject-chips" role="group" aria-label="Filter by subject"></div>
+            <label class="select-wrap">
+              <span class="visually-hidden">Sort results</span>
+              <select id="sort-select" class="select">
+                <option value="curated">Curated order</option>
+                <option value="title">Title A–Z</option>
+                <option value="duration-asc">Duration · shortest</option>
+                <option value="duration-desc">Duration · longest</option>
+              </select>
+              <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid" id="grid" aria-busy="true"></div>
+
+        <div class="grid-footer">
+          <button class="btn btn--outline" id="load-more" type="button" hidden>
+            Load more modules
+            <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+          <p class="grid-note" id="grid-note" role="status"></p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         WATCH — one media item. Markup is generated in app.js so it
+         always tracks the catalog record; nothing is user-authored.
+         ============================================================ -->
+    <section class="view" id="view-watch" aria-labelledby="watch-title" hidden>
+      <div id="watch-root"></div>
+    </section>
+
+    <!-- ============================================================
+         CHANNEL — static "digital portfolio" profile page.
+         ============================================================ -->
+    <section class="view" id="view-channel" aria-labelledby="channel-title" hidden>
+      <div id="channel-root"></div>
+    </section>
+
+    <!-- ============================================================
+         NOT FOUND — graceful fallback for stale or hand-edited links.
+         ============================================================ -->
+    <section class="view view--narrow" id="view-notfound" aria-labelledby="notfound-title" hidden>
+      <div class="empty-state empty-state--page">
+        <svg aria-hidden="true"><use href="#i-search"></use></svg>
+        <h1 id="notfound-title">That page isn’t in the catalogue</h1>
+        <p>The link may be out of date, or the module may have been retired. Try the catalogue — search works offline-friendly and is entirely local to your browser.</p>
+        <a class="btn btn--primary" href="#/">Back to the catalogue</a>
+      </div>
+    </section>
+
+    <!-- Global non-blocking status region: asset notices, copy confirmations. -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>FISHTUBE</strong>
+        <p>A student-built media analysis tool. Anonymous by design — no accounts, no comments, no advertising, no trackers.</p>
+      </div>
+      <nav class="footer-links" aria-label="Project information">
+        <button type="button" data-dialog="about">About</button>
+        <button type="button" data-dialog="policy">Content policy</button>
+        <button type="button" data-dialog="guide">How to use</button>
+        <a href="https://github.com/OnyxSoul-1/FISHTUBE" target="_blank" rel="noopener noreferrer">Source <svg aria-hidden="true"><use href="#i-external"></use></svg></a>
+      </nav>
+      <p class="footer-fineprint">
+        Application code released under the MIT Licence. Catalogue media remains the property of its student creators,
+        published under CC0 or an equivalent permissive licence. FISHTUBE is an independent school project and is not
+        affiliated with any commercial media platform.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       INFORMATION DIALOG — native <dialog> keeps focus and Escape
+       handling in the browser; no modal library, no dependencies.
+       Content is chosen by data-dialog and rendered by app.js.
+       ============================================================ -->
+  <dialog class="dialog" id="info-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title">About FISHTUBE</h2>
+      <button class="icon-btn" id="dialog-close" type="button" aria-label="Close dialog">
+        <svg aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+    <div class="dialog-foot">
+      <p>MIT licensed application · CC0 or student-owned media only</p>
+      <button class="btn btn--primary" id="dialog-done" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>FISHTUBE needs JavaScript to build the catalogue.</strong> The media files themselves stay on this
+      site, so your teacher or network administrator can still open them directly from the <code>/assets/media/</code>
+      folder if scripting is disabled.</p>
+    </div>
+  </noscript>
+
+  <!-- Both libraries are vendored, pinned, and licence-tracked. Plyr is still
+       an enhancement: if it fails to load, the <video> keeps native controls.
+       Fuse.js powers local fuzzy search; app.js detects its absence and falls
+       back to an all-words substring matcher, so search never disappears. -->
+  <script src="vendor/plyr/plyr.polyfilled.min.js" defer></script>
+  <script src="vendor/fuse/fuse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

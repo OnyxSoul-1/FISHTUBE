@@ -1,0 +1,71 @@
+# Static, dependency-free checks. This is not a build step for the site —
+# deployment remains "copy the folder to a static host".
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue:
+    name: Catalogue and syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: JavaScript syntax
+        run: node --check app.js
+
+      - name: Catalogue, asset and policy checks
+        run: node scripts/validate-catalog.mjs
+
+      - name: Reject credential-shaped strings in shipped files
+        run: |
+          set -euo pipefail
+          if grep -nEI '(password|passwd|api[_-]?key|secret|token)[[:space:]]*[=:]' \
+              index.html app.js styles.css data.json; then
+            echo "::error::Credential-shaped string found in a shipped file."
+            exit 1
+          fi
+          echo "No credential-shaped strings in shipped files."
+
+      - name: Reject analytics and remote media hosts in shipped files
+        run: |
+          set -euo pipefail
+          if grep -nEi 'google-analytics|googletagmanager|gtag\(|plausible|umami|youtube\.com|ytimg\.com|googlevideo\.com' \
+              index.html app.js styles.css data.json; then
+            echo "::error::Blocked host or analytics snippet found in a shipped file."
+            exit 1
+          fi
+          echo "No analytics or blocked media hosts in shipped files."
+
+      - name: Confirm strict CSP and external theme bootstrap
+        run: |
+          set -euo pipefail
+          grep -q 'http-equiv="Content-Security-Policy"' index.html
+          grep -q "script-src 'self'" index.html
+          grep -q 'src="theme.js"' index.html
+          test -f theme.js
+          echo "CSP and CSP-safe theme bootstrap present."
+
+      - name: Confirm no absolute asset URLs in the catalogue
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://' data.json; then
+            echo "::error::data.json must only reference same-origin assets."
+            exit 1
+          fi
+          echo "Catalogue asset paths are same-origin."

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Abstract mathematics group avatar">
+  <defs>
+    <linearGradient id="a2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a1a0e"/>
+      <stop offset="1" stop-color="#170a05"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#a2)"/>
+  <g stroke="#ffa07d" stroke-width="1.5" fill="none" opacity=".5">
+    <path d="M30 52h100M30 80h100M30 108h100M52 30v100M80 30v100M108 30v100"/>
+  </g>
+  <g fill="#ffa07d">
+    <rect x="56" y="86" width="12" height="26" rx="3" opacity=".6"/>
+    <rect x="74" y="70" width="12" height="42" rx="3" opacity=".8"/>
+    <rect x="92" y="54" width="12" height="58" rx="3"/>
+  </g>
+  <path d="M44 60l24 14 24-20 24 16" stroke="#ffe0d2" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="80" r="58" fill="none" stroke="#ffa07d" stroke-width="1" opacity=".35"/>
+</svg>
