@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "FISHTUBE Catalog",
+    "version": "1.0.0",
+    "license": "MIT (application code); sample artwork CC0; media CC0 or student-owned",
+    "note": "Placeholder entries only. Replace with original student-created or CC0 media. No copyrighted material. All filenames follow the generic naming convention (see assets/README.md)."
+  },
+  "catalog": [
+    {
+      "id": "module-001",
+      "title_sanitized": "Module 001 — Photosynthesis Overview",
+      "creator": "Science Study Group",
+      "channelId": "science-study-group",
+      "type": "video",
+      "tags": ["biology", "science", "form-4"],
+      "duration": "08:24",
+      "durationSec": 504,
+      "filename": "module-001.mp4",
+      "thumbnail": "assets/thumbnails/thumb-001.svg",
+      "subject": "Biology",
+      "description": "Student-created learning module covering the basics of photosynthesis, including the inputs, outputs, and why the process matters for plant life. Recorded and edited by the group for classroom study."
+    },
+    {
+      "id": "short-001",
+      "title_sanitized": "Short 001 — Quick Maths Drill",
+      "creator": "Maths Circle",
+      "channelId": "maths-circle",
+      "type": "short",
+      "tags": ["maths", "form-4", "practice"],
+      "duration": "00:45",
+      "durationSec": 45,
+      "filename": "short-001.mp4",
+      "thumbnail": "assets/thumbnails/thumb-002.svg",
+      "subject": "Mathematics",
+      "description": "A short practice clip walking through one worked maths problem step by step. Made by students as a revision aid for the class."
+    },
+    {
+      "id": "track-001",
+      "title_sanitized": "Track 001 — Piano Practice Session",
+      "creator": "Music Ensemble",
+      "channelId": "music-ensemble",
+      "type": "music",
+      "tags": ["music", "piano", "practice"],
+      "duration": "03:12",
+      "durationSec": 192,
+      "filename": "track-001.mp4",
+      "thumbnail": "assets/thumbnails/thumb-003.svg",
+      "subject": "Music",
+      "description": "Original piano practice recording by the ensemble. All material is student-composed and recorded in class."
+    },
+    {
+      "id": "module-002",
+      "title_sanitized": "Module 002 — Cell Structure Basics",
+      "creator": "Science Study Group",
+      "channelId": "science-study-group",
+      "type": "video",
+      "tags": ["biology", "science", "form-5"],
+      "duration": "06:10",
+      "durationSec": 370,
+      "filename": "module-002.mp4",
+      "thumbnail": "assets/thumbnails/thumb-004.svg",
+      "subject": "Biology",
+      "description": "Student-created learning module introducing the main parts of a cell and the role of each part. Includes simple diagrams drawn by the group."
+    },
+    {
+      "id": "short-002",
+      "title_sanitized": "Short 002 — Formula Recap",
+      "creator": "Maths Circle",
+      "channelId": "maths-circle",
+      "type": "short",
+      "tags": ["maths", "form-5", "revision"],
+      "duration": "01:05",
+      "durationSec": 65,
+      "filename": "short-002.mp4",
+      "thumbnail": "assets/thumbnails/thumb-005.svg",
+      "subject": "Mathematics",
+      "description": "A short recap of key formulae for the current topic, presented as a quick revision card. Student-created for peer study."
+    }
+  ],
+  "channels": [
+    {
+      "id": "science-study-group",
+      "name": "Science Study Group",
+      "subjectTag": "Biology",
+      "bio": "A student study group sharing original learning modules for biology topics covered in class. All media is created and recorded by group members.",
+      "avatar": "assets/avatars/avatar-001.svg",
+      "uploadCount": 2
+    },
+    {
+      "id": "maths-circle",
+      "name": "Maths Circle",
+      "subjectTag": "Mathematics",
+      "bio": "Peer-led maths practice sessions and short revision clips. Every clip is original student work made for classroom study.",
+      "avatar": "assets/avatars/avatar-002.svg",
+      "uploadCount": 2
+    },
+    {
+      "id": "music-ensemble",
+      "name": "Music Ensemble",
+      "subjectTag": "Music",
+      "bio": "Original recordings and practice tracks by the school music ensemble. All compositions are student-created.",
+      "avatar": "assets/avatars/avatar-003.svg",
+      "uploadCount": 1
+    }
+  ]
+}

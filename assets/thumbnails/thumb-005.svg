@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Abstract formula cards motif">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141006"/>
+      <stop offset="1" stop-color="#241a08"/>
+    </linearGradient>
+    <linearGradient id="card5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6b0"/>
+      <stop offset="1" stop-color="#f0a93a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg5)"/>
+  <g opacity=".2" stroke="#ffcf7a" stroke-width="1">
+    <path d="M0 90h640M0 180h640M0 270h640"/>
+  </g>
+  <g transform="rotate(-6 320 200)">
+    <rect x="250" y="110" width="330" height="180" rx="18" fill="#0e0b04" stroke="#6b501f"/>
+    <rect x="236" y="94" width="330" height="180" rx="18" fill="url(#card5)" opacity=".18" stroke="#a87c2c"/>
+    <g font-family="ui-monospace,Menlo,monospace" fill="#ffe6b0">
+      <text x="270" y="146" font-size="16" opacity=".75">FORMULA RECAP</text>
+      <text x="270" y="188" font-size="24">a² + b² = c²</text>
+      <text x="270" y="226" font-size="18" opacity=".8">y = mx + c</text>
+      <text x="270" y="256" font-size="18" opacity=".55">P(A∩B) = P(A)·P(B)</text>
+    </g>
+  </g>
+  <g transform="rotate(7 150 250)">
+    <rect x="42" y="196" width="170" height="120" rx="14" fill="#120d04" stroke="#6b501f"/>
+    <g font-family="ui-monospace,Menlo,monospace" fill="#f0a93a">
+      <text x="62" y="236" font-size="26">∑</text>
+      <text x="92" y="236" font-size="14" opacity=".8">n(n+1)/2</text>
+      <text x="62" y="274" font-size="14" opacity=".55">check units</text>
+    </g>
+  </g>
+  <g font-family="-apple-system,Segoe UI,Roboto,sans-serif" fill="#fff1d2">
+    <text x="48" y="64" font-size="12" letter-spacing="4" opacity=".7">SHORT EXPLAINER 002</text>
+    <text x="48" y="92" font-size="21" font-weight="700" letter-spacing="1" opacity=".95">MATHEMATICS</text>
+  </g>
+  <g stroke="#f0a93a" stroke-width="2" fill="none" opacity=".6">
+    <path d="M500 40l30 30-30 30-30-30z"/>
+    <circle cx="566" cy="300" r="18"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Abstract music ensemble avatar">
+  <defs>
+    <linearGradient id="a3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1540"/>
+      <stop offset="1" stop-color="#0a081c"/>
+    </linearGradient>
+    <linearGradient id="k3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9a9ff"/>
+      <stop offset="1" stop-color="#5f4bd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#a3)"/>
+  <g fill="url(#k3)">
+    <rect x="48" y="58" width="10" height="58" rx="3" opacity=".9"/>
+    <rect x="64" y="58" width="10" height="58" rx="3" opacity=".55"/>
+    <rect x="80" y="58" width="10" height="58" rx="3" opacity=".9"/>
+    <rect x="96" y="58" width="10" height="58" rx="3" opacity=".55"/>
+  </g>
+  <g fill="#0e0a22">
+    <rect x="54" y="58" width="6" height="36" rx="2"/>
+    <rect x="86" y="58" width="6" height="36" rx="2"/>
+  </g>
+  <path d="M40 120c14 0 14-18 28-18s14 26 28 26 14-30 28-30 14 18 20 18" stroke="#3fe0c5" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+  <circle cx="80" cy="80" r="58" fill="none" stroke="#b9a9ff" stroke-width="1" opacity=".35"/>
+</svg>

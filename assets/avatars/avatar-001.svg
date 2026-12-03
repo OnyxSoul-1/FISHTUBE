@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Abstract science group avatar">
+  <defs>
+    <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3b36"/>
+      <stop offset="1" stop-color="#071a18"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#a1)"/>
+  <circle cx="80" cy="80" r="58" fill="none" stroke="#3fe0c5" stroke-width="1.5" opacity=".5"/>
+  <circle cx="80" cy="80" r="44" fill="none" stroke="#3fe0c5" stroke-width="1" opacity=".3" stroke-dasharray="2 7"/>
+  <path d="M52 96c10-24 46-24 56 0-10 18-46 18-56 0Z" fill="#3fe0c5" opacity=".92"/>
+  <path d="M108 96l16-11v22z" fill="#86f7e2" opacity=".85"/>
+  <circle cx="70" cy="90" r="3.4" fill="#071a18"/>
+  <g stroke="#86f7e2" stroke-width="2" stroke-linecap="round" opacity=".65">
+    <path d="M80 28v8M80 124v8M28 80h8M124 80h8"/>
+  </g>
+</svg>

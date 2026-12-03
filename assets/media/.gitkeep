@@ -1,0 +1,3 @@
+# Media files live here. Keep this folder in version control so relative
+# paths in data.json stay stable. Binary media is intentionally NOT committed;
+# see assets/README.md for the publish workflow.

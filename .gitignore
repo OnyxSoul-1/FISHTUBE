@@ -1,0 +1,25 @@
+# Dependencies and local tooling
+node_modules/
+.npm/
+.yarn/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# Environment / secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# NOTE: thumbnails/avatars and .gitkeep under assets/ ARE tracked on purpose.
+# Sample binaries are not included. Prepared media under ~25 MB may be committed
+# so GitHub Pages can serve it; larger originals belong in Git LFS or on the
+# school host. Never add third-party media.

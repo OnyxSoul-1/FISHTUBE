@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Abstract leaf and light motif">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07171a"/>
+      <stop offset="1" stop-color="#0d2a2c"/>
+    </linearGradient>
+    <linearGradient id="leaf1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cf5e3"/>
+      <stop offset="1" stop-color="#1e8f83"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3fe0c5" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3fe0c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg1)"/>
+  <circle cx="500" cy="80" r="150" fill="url(#glow1)"/>
+  <g stroke="#2c6a66" stroke-width="1" opacity=".55">
+    <path d="M0 300h640M0 260h640M0 220h640M0 180h640"/>
+    <path d="M80 360V120M160 360V120M240 360V120M320 360V120M400 360V120M480 360V120M560 360V120"/>
+  </g>
+  <path d="M150 300c0-110 85-190 200-200-10 120-90 195-200 200Z" fill="url(#leaf1)" opacity=".92"/>
+  <path d="M150 300c55-70 110-120 180-165" stroke="#04211f" stroke-width="3" fill="none" opacity=".5"/>
+  <path d="M210 260c10-30 25-55 45-75M260 220c12-25 27-45 45-60" stroke="#04211f" stroke-width="2" fill="none" opacity=".35"/>
+  <g fill="#c8fff6">
+    <circle cx="410" cy="230" r="6"/>
+    <circle cx="455" cy="190" r="3.5"/>
+    <circle cx="500" cy="245" r="4.5"/>
+    <circle cx="535" cy="160" r="3"/>
+  </g>
+  <g font-family="-apple-system,Segoe UI,Roboto,sans-serif" fill="#d9fffa">
+    <text x="48" y="72" font-size="12" letter-spacing="4" opacity=".8">LEARNING MODULE 001</text>
+    <text x="48" y="100" font-size="21" font-weight="700" letter-spacing="1" opacity=".95">BIOLOGY</text>
+  </g>
+</svg>
