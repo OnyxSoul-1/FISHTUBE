@@ -54,6 +54,7 @@ personal data or infringing media immediately, ahead of a full fix.
 | Malicious asset URL | `safeAsset()` allows only relative, same-origin paths; rejects `http(s)://`, `//`, `javascript:`, `..` |
 | Credential leakage | No auth system; validator rejects credential-shaped strings |
 | Tracking | No analytics, cookies, fonts, pixels or remote images; Plyr storage disabled; `referrer` set to `no-referrer` |
+| Outbound link privacy | External tools are plain anchors with `target="_blank"` and `rel="noopener noreferrer"`; no third-party content loads until a visitor clicks |
 | Path traversal in routes | IDs restricted to `^[a-z0-9][a-z0-9-]{0,63}$`; malformed percent-encoding handled |
 | Third-party script scope | Two pinned libraries only, loaded with `defer`; site remains usable without them |
 | Clickjacking | No sensitive actions; `frame-ancestors` guidance in README |

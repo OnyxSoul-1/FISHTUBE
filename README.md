@@ -34,12 +34,13 @@ origin as the application itself.
 7. [Metadata stripping](#metadata-stripping)
 8. [Adding media](#adding-media)
 9. [Bundled dependencies](#bundled-dependencies)
-10. [Deployment](#deployment)
-11. [Privacy and security](#privacy-and-security)
-12. [Accessibility](#accessibility)
-13. [Validation and testing](#validation-and-testing)
-14. [Contributing](#contributing)
-15. [Licence](#licence)
+10. [External tools directory](#external-tools-directory)
+11. [Deployment](#deployment)
+12. [Privacy and security](#privacy-and-security)
+13. [Accessibility](#accessibility)
+14. [Validation and testing](#validation-and-testing)
+15. [Contributing](#contributing)
+16. [Licence](#licence)
 
 ---
 
@@ -89,6 +90,8 @@ FISHTUBE/
 - Tabs: **Videos · Shorts · Music · Channels**.
 - Subject chips generated from the catalogue, plus sort by title or duration.
 - “Load more” pagination — no AJAX, no infinite network requests.
+- External tools directory (`#/resources`) listing open-source clients and open
+  learning libraries as plain outbound links — nothing embedded or proxied.
 - Hash routes (`#/module/module-001`, `#/channel/maths-circle`) survive static hosting.
 
 **Channels**
@@ -446,6 +449,32 @@ asset URLs, so it runs unchanged from any subdirectory.
 
 ---
 
+## External tools directory
+
+`#/resources` is a static, curated page of outbound links. It exists because
+FISHTUBE cannot lawfully embed or proxy another platform's catalogue, but some
+visitors want the wider catalogue on a device they control.
+
+It lists three groups:
+
+- **Open-source clients** — desktop and mobile programs (FreeTube, NewPipe,
+  LibreTube, Yattee, SmartTube).
+- **Web front-ends and self-hosting** — Piped and Invidious.
+- **Open learning libraries** — Khan Academy, TED-Ed, MIT OpenCourseWare,
+  Internet Archive, Wikimedia Commons and NASA.
+
+Every item is an ordinary `<a target="_blank" rel="noopener noreferrer">` link to
+the project's official page. There is no iframe, no API call, no proxy and no
+runtime fetch. The page includes explicit caveats: install only from official
+releases, use personal devices within the school's acceptable-use policy, do not
+bypass network filters, third-party clients may conflict with platform terms,
+and advertising supports creators. Listing a project is not an endorsement.
+
+The directory also renders when `data.json` fails, because it has no dependency
+on the catalogue.
+
+---
+
 ## Deployment
 
 Full checklist with copy-paste steps:
@@ -607,6 +636,8 @@ Manual smoke test before deploying:
 - [ ] Search finds “photosynthesis”, “maths”, “piano”; clearing restores the grid.
 - [ ] Each tab shows the right card variant; subject chips filter correctly.
 - [ ] A module page opens, the title and citation are correct, breadcrumbs work.
+- [ ] External tools (`#/resources`) shows 13 cards, embeds nothing, and every
+      external link opens in a new tab with `noopener noreferrer`.
 - [ ] With no media file, the placeholder panel appears and “Export pending” is disabled.
 - [ ] With a media file, Plyr or native controls play without autoplay, and the
       export button downloads a playable file.

@@ -172,6 +172,10 @@
               <svg aria-hidden="true"><use href="#i-shield"></use></svg>
               Content policy
             </button>
+            <a class="btn btn--ghost" href="#/resources">
+              <svg aria-hidden="true"><use href="#i-external"></use></svg>
+              Open-source tools
+            </a>
           </div>
           <dl class="stats" id="hero-stats">
             <div><dt>Modules</dt><dd>—</dd></div>
@@ -247,6 +251,15 @@
     </section>
 
     <!-- ============================================================
+         RESOURCES — a static directory of external, open-source clients
+         and free libraries. Nothing is embedded or proxied; every entry
+         is an outbound link the visitor chooses to follow.
+         ============================================================ -->
+    <section class="view" id="view-resources" aria-labelledby="resources-title" hidden>
+      <div id="resources-root"></div>
+    </section>
+
+    <!-- ============================================================
          NOT FOUND — graceful fallback for stale or hand-edited links.
          ============================================================ -->
     <section class="view view--narrow" id="view-notfound" aria-labelledby="notfound-title" hidden>
@@ -272,6 +285,7 @@
         <button type="button" data-dialog="about">About</button>
         <button type="button" data-dialog="policy">Content policy</button>
         <button type="button" data-dialog="guide">How to use</button>
+        <a href="#/resources">External tools</a>
         <a href="https://github.com/OnyxSoul-1/FISHTUBE" target="_blank" rel="noopener noreferrer">Source <svg aria-hidden="true"><use href="#i-external"></use></svg></a>
       </nav>
       <p class="footer-fineprint">

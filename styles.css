@@ -1360,7 +1360,162 @@ svg[aria-hidden="true"], .icon-sprite use {
 }
 .channel-back { margin-bottom: 18px; }
 
-/* 11. Empty / error states ------------------------------------------------ */
+/* 11. External tools directory ------------------------------------------- */
+.resources-hero {
+  position: relative;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(600px 300px at 100% 0%, var(--accent-soft), transparent 65%),
+    linear-gradient(150deg, var(--surface), var(--bg-soft));
+  overflow: hidden;
+}
+.resources-hero h1 {
+  font-size: var(--step-3);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+.resources-hero .lede { max-width: 68ch; }
+.resources-hero .hero-actions { margin-top: 20px; }
+
+.resource-notice {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--coral) 32%, transparent);
+  border-radius: var(--radius);
+  background: var(--coral-soft);
+}
+.resource-notice > svg {
+  flex: none;
+  width: 20px; height: 20px;
+  margin-top: 2px;
+  color: var(--coral);
+}
+.resource-notice h2 {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 10px;
+}
+.resource-notice ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
+.resource-notice li {
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.resource-group { margin-top: clamp(30px, 4vw, 44px); }
+.resource-group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.resource-group-head h2 {
+  font-size: var(--step-2);
+  letter-spacing: -0.025em;
+}
+.resource-group-head p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+    background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.resource-card:hover,
+.resource-card:focus-visible {
+  color: inherit;
+  border-color: var(--accent-line);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.resource-platform {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.resource-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.resource-card h3 svg {
+  width: 14px; height: 14px;
+  color: var(--muted);
+  transition: color 0.18s var(--ease);
+}
+.resource-card:hover h3 svg { color: var(--accent); }
+.resource-card p {
+  flex: 1;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+.resource-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.resource-cta svg {
+  width: 13px; height: 13px;
+  transition: transform 0.18s var(--ease);
+}
+.resource-card:hover .resource-cta svg { transform: translateX(3px); }
+
+.resources-footnote {
+  max-width: 82ch;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resource-group-head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+/* 12. Empty / error states ------------------------------------------------ */
 .empty-state {
   grid-column: 1 / -1;
   display: grid;
@@ -1407,7 +1562,7 @@ svg[aria-hidden="true"], .icon-sprite use {
   overflow-x: auto;
 }
 
-/* 12. Footer -------------------------------------------------------------- */
+/* 13. Footer -------------------------------------------------------------- */
 .site-footer {
   border-top: 1px solid var(--line-soft);
   background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
@@ -1453,7 +1608,7 @@ svg[aria-hidden="true"], .icon-sprite use {
   color: var(--muted);
 }
 
-/* 13. Dialog, toast, noscript -------------------------------------------- */
+/* 14. Dialog, toast, noscript -------------------------------------------- */
 .dialog {
   width: min(680px, calc(100vw - 28px));
   max-height: min(84vh, 760px);
@@ -1578,7 +1733,7 @@ svg[aria-hidden="true"], .icon-sprite use {
   font-size: 0.85rem;
 }
 
-/* 14. Plyr theming -------------------------------------------------------- */
+/* 15. Plyr theming -------------------------------------------------------- */
 :root { --plyr-color-main: var(--accent); }
 
 .plyr {
@@ -1603,7 +1758,7 @@ svg[aria-hidden="true"], .icon-sprite use {
 .plyr__menu__container .plyr__control { color: var(--text); }
 .plyr__tooltip { font-size: 0.72rem; }
 
-/* 15. Responsive & motion preferences ------------------------------------ */
+/* 16. Responsive & motion preferences ------------------------------------ */
 @media (min-width: 560px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalogue-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }

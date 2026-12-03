@@ -20,6 +20,8 @@ Run from the repository root.
 - [ ] Search for `photosynthesis`, `maths`, `piano` returns the right entries.
 - [ ] Each media-type tab renders correctly (portrait Shorts, row-style Music).
 - [ ] A module page opens; the citation copies; breadcrumbs return to the catalogue.
+- [ ] External tools (`#/resources`) shows 13 cards; no iframe or embedded media;
+      links open in a new tab with `noopener noreferrer`.
 - [ ] Theme toggle survives a reload.
 - [ ] Browser DevTools → Application → Local Storage contains **only**
       `fishtube.theme`.

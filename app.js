@@ -90,6 +90,7 @@ function cacheDom() {
     home: $('#view-home'),
     watch: $('#view-watch'),
     channel: $('#view-channel'),
+    resources: $('#view-resources'),
     notfound: $('#view-notfound')
   };
   dom.searchForm = $('#search-form');
@@ -105,6 +106,7 @@ function cacheDom() {
   dom.gridNote = $('#grid-note');
   dom.watchRoot = $('#watch-root');
   dom.channelRoot = $('#channel-root');
+  dom.resourcesRoot = $('#resources-root');
   dom.heroStats = $('#hero-stats');
   dom.dialog = $('#info-dialog');
   dom.dialogTitle = $('#dialog-title');
@@ -681,6 +683,7 @@ function parseRoute() {
 
   if (segment === 'module' && safeId(id)) return { view: 'watch', id };
   if (segment === 'channel' && safeId(id)) return { view: 'channel', id };
+  if (segment === 'resources') return { view: 'resources' };
   return { view: 'notfound' };
 }
 
@@ -699,6 +702,13 @@ function goHome({ preserveScroll = false } = {}) {
 
 function applyRoute({ preserveScroll = false } = {}) {
   const route = parseRoute();
+
+  // The external-tools directory is static and does not depend on data.json,
+  // so it still works if the catalogue itself fails to load.
+  if (route.view === 'resources') {
+    renderResources();
+    return;
+  }
 
   if (state.status === 'loading') {
     showView('home');
@@ -979,6 +989,227 @@ function renderChannel(id) {
   if (heading) {
     heading.setAttribute('tabindex', '-1');
     window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+  }
+}
+
+/* --- External tools directory -------------------------------------------
+   A curated, static list of outbound links. Nothing here is embedded,
+   proxied, scraped or fetched at runtime: each card is an ordinary anchor
+   that opens the project's official page in a new tab.
+
+   The wording follows the project's UI rules (no platform names, no
+   "free download" language). Descriptions stay factual and point to the
+   official source; they are not installation instructions.
+   ---------------------------------------------------------------------- */
+
+const RESOURCES = Object.freeze({
+  clients: [
+    {
+      name: 'FreeTube',
+      platform: 'Desktop · Windows, macOS, Linux',
+      url: 'https://github.com/FreeTubeApp/FreeTube',
+      cta: 'Official GitHub',
+      description: 'Desktop client with local subscriptions, playlists and no platform advertising. The closest match to “the wider catalogue on my own machine” without a browser tab.'
+    },
+    {
+      name: 'NewPipe',
+      platform: 'Android',
+      url: 'https://github.com/TeamNewPipe/NewPipe',
+      cta: 'Official GitHub',
+      description: 'Lightweight Android client that works without Google services. Distributed through its official releases and F-Droid, with subscriptions stored on the device.'
+    },
+    {
+      name: 'LibreTube',
+      platform: 'Android',
+      url: 'https://github.com/libre-tube/LibreTube',
+      cta: 'Official GitHub',
+      description: 'Android client built around the Piped API, with local subscriptions, playlists and a clean playback interface.'
+    },
+    {
+      name: 'Yattee',
+      platform: 'iPhone · iPad · Mac · Apple TV',
+      url: 'https://github.com/yattee/yattee',
+      cta: 'Official GitHub',
+      description: 'Client for Apple platforms that can connect to several alternative front-end backends. Useful if you want one interface across phone, tablet and TV.'
+    },
+    {
+      name: 'SmartTube',
+      platform: 'Android TV · Fire TV',
+      url: 'https://github.com/yuliskov/SmartTube',
+      cta: 'Official GitHub',
+      description: 'Living-room client designed for Android TV and Fire TV devices, with remote-friendly controls and local settings.'
+    }
+  ],
+
+  web: [
+    {
+      name: 'Piped',
+      platform: 'Web · self-hostable',
+      url: 'https://github.com/TeamPiped/Piped',
+      cta: 'Official GitHub',
+      description: 'Web front-end and API you can run on your own server. Public instances exist, but they are frequently rate-limited or blocked on school networks.'
+    },
+    {
+      name: 'Invidious',
+      platform: 'Web · self-hostable',
+      url: 'https://github.com/iv-org/invidious',
+      cta: 'Official GitHub',
+      description: 'Self-hostable web front-end with a lightweight interface and no account requirement. Public instances vary in reliability; self-hosting needs a server.'
+    }
+  ],
+
+  libraries: [
+    {
+      name: 'Khan Academy',
+      platform: 'Web · all subjects',
+      url: 'https://www.khanacademy.org',
+      cta: 'Visit site',
+      description: 'Open, advert-free lessons and practice across school subjects, from arithmetic to biology and economics.'
+    },
+    {
+      name: 'TED-Ed',
+      platform: 'Web · short lessons',
+      url: 'https://ed.ted.com',
+      cta: 'Visit site',
+      description: 'Short animated lessons with teaching resources, suitable for classroom discussion and media analysis.'
+    },
+    {
+      name: 'MIT OpenCourseWare',
+      platform: 'Web · university level',
+      url: 'https://ocw.mit.edu',
+      cta: 'Visit site',
+      description: 'Lecture notes, problem sets and recorded university courses published for open use.'
+    },
+    {
+      name: 'Internet Archive',
+      platform: 'Web · public-domain film',
+      url: 'https://archive.org/details/movies',
+      cta: 'Visit site',
+      description: 'Public-domain and openly licensed films, audio and texts. Check the licence on each item before reusing it.'
+    },
+    {
+      name: 'Wikimedia Commons',
+      platform: 'Web · freely licensed media',
+      url: 'https://commons.wikimedia.org/wiki/Category:Videos',
+      cta: 'Visit site',
+      description: 'Freely licensed images, audio and video. Attribution requirements vary, so read the licence on each file.'
+    },
+    {
+      name: 'NASA',
+      platform: 'Web · public-domain footage',
+      url: 'https://www.nasa.gov',
+      cta: 'Visit site',
+      description: 'Mission imagery and footage, largely in the public domain, with usage guidance published by NASA.'
+    }
+  ]
+});
+
+function resourceCard(entry) {
+  return `
+    <a class="resource-card" href="${escapeHTML(entry.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="resource-platform">${escapeHTML(entry.platform)}</span>
+      <h3>${escapeHTML(entry.name)}
+        <svg aria-hidden="true"><use href="#i-external"></use></svg>
+      </h3>
+      <p>${escapeHTML(entry.description)}</p>
+      <span class="resource-cta">${escapeHTML(entry.cta || 'Official site')}
+        <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </span>
+    </a>`;
+}
+
+function resourceGroup(title, copy, entries) {
+  return `
+    <section class="resource-group" aria-label="${escapeHTML(title)}">
+      <div class="resource-group-head">
+        <h2>${escapeHTML(title)}</h2>
+        <p>${escapeHTML(copy)}</p>
+      </div>
+      <div class="resource-grid">
+        ${entries.map(resourceCard).join('')}
+      </div>
+    </section>`;
+}
+
+function renderResources() {
+  destroyPlayer();
+
+  dom.resourcesRoot.innerHTML = `
+    <header class="resources-hero">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> External tools · nothing embedded</p>
+      <h1 id="resources-title">A bigger library,<br>on your own terms.</h1>
+      <p class="lede">
+        FISHTUBE is deliberately self-contained: it hosts only original or CC0 media and never
+        embeds, mirrors or proxies another platform. If you want the wider catalogue on a device
+        you control, these open-source projects are the established route.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--ghost" href="#/">
+          <svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          Back to the catalogue
+        </a>
+        <button class="btn btn--ghost" id="resources-caveats-btn" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+          Read the caveats
+        </button>
+      </div>
+    </header>
+
+    <aside class="resource-notice" aria-labelledby="resource-notice-title">
+      <svg aria-hidden="true"><use href="#i-info"></use></svg>
+      <div>
+        <h2 id="resource-notice-title">Before you install anything</h2>
+        <ul>
+          <li>These are third-party programs, not part of FISHTUBE. Install only from each project’s official releases page.</li>
+          <li>Use them on a personal device, within your school’s acceptable-use policy. Do not install software on school-managed devices or use these tools to bypass network filters.</li>
+          <li>Alternative clients can conflict with a platform’s terms of service, and they may stop working when that platform changes. Advertising supports creators; blocking it does not pay them.</li>
+          <li>FISHTUBE does not host, verify or redistribute any third-party content. Links leave this site.</li>
+        </ul>
+      </div>
+    </aside>
+
+    ${resourceGroup(
+      'Open-source clients',
+      'Programs you install on a device you own.',
+      RESOURCES.clients
+    )}
+
+    ${resourceGroup(
+      'Web front-ends & self-hosting',
+      'Browser interfaces that need an instance or a server you control.',
+      RESOURCES.web
+    )}
+
+    ${resourceGroup(
+      'Open learning libraries',
+      'Open, advert-free sources that work without a client.',
+      RESOURCES.libraries
+    )}
+
+    <p class="resources-footnote">
+      Listing a project is not an endorsement. Availability, licences and network access can change;
+      check the project page and your school’s rules before relying on any of them.
+    </p>`;
+
+  showView('resources');
+  setDocumentTitle('External tools');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+
+  const heading = $('#resources-title', dom.resourcesRoot);
+  if (heading) {
+    heading.setAttribute('tabindex', '-1');
+    window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+  }
+
+  const caveatsBtn = $('#resources-caveats-btn', dom.resourcesRoot);
+  if (caveatsBtn) {
+    caveatsBtn.addEventListener('click', () => {
+      const notice = $('.resource-notice', dom.resourcesRoot);
+      if (!notice) return;
+      notice.setAttribute('tabindex', '-1');
+      notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      notice.focus({ preventScroll: true });
+    });
   }
 }
 
@@ -1512,12 +1743,8 @@ async function init() {
   buildSearchIndexes();
   updateHeroStats();
 
-  if (state.status === 'error') {
-    renderHome();
-    setDocumentTitle('Catalogue unavailable');
-    return;
-  }
-
+  // applyRoute() handles the error state itself, and still lets the static
+  // external-tools directory open even if data.json is unavailable.
   applyRoute();
 }
 
